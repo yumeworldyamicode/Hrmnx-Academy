@@ -12,9 +12,9 @@ Its central principle is:
 
 - Website: [academy.hrmnx.site](https://academy.hrmnx.site)
 - Repository: [yumeworldyamicode/Hrmnx-Academy](https://github.com/yumeworldyamicode/Hrmnx-Academy)
-- Identity provider: Nemawashi
-- Database: shared KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`), isolated in the `academy` schema
-- API base: `https://academy.hrmnx.site/api/v1/`
+- Identity provider: Nemawashi / shared Hrmnx accounts
+- Database: shared KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`), isolated in the private `academy` schema
+- Contribution API: `https://bftgnubawqwvpbqkldpm.supabase.co/functions/v1/academy-api`
 
 ## Core areas
 
@@ -29,18 +29,17 @@ Hrmnx Official Records are explicitly classified as institutional records and ke
 
 ## Publishing
 
-Academy uses a hybrid publishing model. Public resources are readable without an account. Community members may contribute, while publication and verification require editorial review. Drafts, private research collections and editorial material are access-controlled.
+Public resources are readable without an account. Signed-in Hrmnx account holders can create pages, save drafts, submit new resources for review and suggest revisions to published pages. Nothing becomes public until an editor approves it.
 
-Translations share one resource identity but have independent language-specific content and review histories.
+Each resource receives a permanent HRA identifier. Language versions share the resource identity but have independent content and review histories.
+
+Active Hrmnx employees are automatically identified from the trusted `public.employees` table and receive the Academy blue verified SVG beside their author name. Employee verification does not grant editorial permissions.
+
+See [Contributing to Academy](docs/CONTRIBUTING.md) and [Database design](docs/DATABASE.md).
 
 ## Repository layout
 
-- `docs/` — architecture, data model, security and implementation decisions.
-- `supabase/` — Supabase project configuration and database work.
-- `src/` — application source (to be added during frontend implementation).
-
-## Project status
-
-Architecture and database design are being prepared. Academy's private `academy` schema has been initialized in the existing KiKi/Hrmnx Supabase project. Application tables and API endpoints are not deployed yet.
-
-See [Architecture](docs/ARCHITECTURE.md) and [Database design](docs/DATABASE.md).
+- `docs/` — architecture, data model, contribution workflow and implementation decisions.
+- `supabase/migrations/` — database migrations.
+- `supabase/functions/` — Edge Functions.
+- `images/` — interface assets.
