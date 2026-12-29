@@ -56,7 +56,10 @@
     }
     list.innerHTML = items.map((item) => {
       const editable = item.status === "draft" || item.status === "rejected";
-      return '<article class="contribution-item"><div><a href="#" class="contribution-title" data-edit="' + escapeHtml(item.versionId) + '">' + escapeHtml(item.title) + '</a><p>' + escapeHtml(item.referenceCode) + ' · ' + escapeHtml(item.language.toUpperCase()) + '</p></div><span class="status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' + (editable ? '<button type="button" class="text-button" data-edit="' + escapeHtml(item.versionId) + '">Continue editing</button>' : "") + (item.reviewNote ? '<p class="review-note">' + escapeHtml(item.reviewNote) + '</p>' : "") + '</article>';
+      const title = editable
+        ? '<a href="#" class="contribution-title" data-edit="' + escapeHtml(item.versionId) + '">' + escapeHtml(item.title) + '</a>'
+        : '<span class="contribution-title">' + escapeHtml(item.title) + '</span>';
+      return '<article class="contribution-item"><div>' + title + '<p>' + escapeHtml(item.referenceCode) + ' · ' + escapeHtml(item.language.toUpperCase()) + '</p></div><span class="status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' + (editable ? '<button type="button" class="text-button" data-edit="' + escapeHtml(item.versionId) + '">Continue editing</button>' : "") + (item.reviewNote ? '<p class="review-note">' + escapeHtml(item.reviewNote) + '</p>' : "") + '</article>';
     }).join("");
     list.querySelectorAll("[data-edit]").forEach((button) => button.addEventListener("click", async (event) => {
       event.preventDefault();
