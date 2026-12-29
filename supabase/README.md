@@ -1,10 +1,10 @@
 # Supabase setup
 
-Academy will use a dedicated Supabase project. It has not yet been provisioned, so this directory contains setup guidance only.
+Academy uses the existing shared KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`, region `ap-northeast-1`). Academy is isolated in its own private `academy` schema. This directory contains migration guidance.
 
 ## Before connecting a project
 
-1. Create a new Supabase project dedicated to Hrmnx Academy.
+1. Use the existing KiKi/Hrmnx Supabase project; do not create a new project.
 2. Keep the database password and all secret keys outside Git.
 3. Record the project reference (the short project identifier) in your local environment.
 4. Install and authenticate the Supabase CLI.
@@ -12,7 +12,7 @@ Academy will use a dedicated Supabase project. It has not yet been provisioned, 
 
 ## Planned configuration
 
-- Internal database schema: `academy`
+- Supabase project: `bftgnubawqwvpbqkldpm` (shared KiKi/Hrmnx project)\n- Internal database schema: `academy`
 - Public API: `https://academy.hrmnx.site/api/v1/`
 - Identity: Nemawashi, subject to OIDC/JWT compatibility validation.
 - Storage: separate public and private buckets with explicit object policies.
