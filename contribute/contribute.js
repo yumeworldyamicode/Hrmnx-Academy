@@ -5,7 +5,7 @@ const verifiedMark='<img class="verified-badge" src="../images/verified-check.sv
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const statusLabel=s=>({draft:"Draft",under_review:"Under review",published:"Published",rejected:"Changes requested",archived:"Archived"}[s]||s);
 const setMessage=(n,t,type="")=>{n.textContent=t;n.className="form-message"+(type?" "+type:"");};
-const renderMarkdown=s=>{const out=window.marked?window.marked.parse(s||""):esc(s||"").replace(/\n/g,"<br>");return window.DOMPurify?window.DOMPurify.sanitize(out):out;};
+const renderMarkdown=s=>{const out=window.marked?window.marked.parse(s||""):esc(s||"").replace(/\n/g,"<br>");return window.DOMPurify?window.DOMPurify.sanitize(out):esc(s||"").replace(/\n/g,"<br>");};
 const api=async(action,payload={})=>{const {data:{session}}=await client.auth.getSession();if(!session)throw Error("Please sign in with your Hrmnx account first.");const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_KEY},body:JSON.stringify({action,...payload})});const d=await r.json();if(!r.ok)throw Error(d.error||"Academy could not complete that request.");return d;};
 const showSignedOut=()=>{$("#signed-out").hidden=false;$("#workspace").hidden=true;$("#account-strip").hidden=true;};
 const showWorkspace=async session=>{const u=session.user;$("#signed-out").hidden=true;$("#workspace").hidden=false;$("#account-strip").hidden=false;$("#account-name").textContent=u.user_metadata?.display_name||u.user_metadata?.full_name||u.email||"Hrmnx account";$("#account-email").textContent=u.email||"";await loadContributions();await loadReviewQueue();};
