@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Contribute articles, research and reference resources to Hrmnx Academy.">
+  <title>Contribute | Hrmnx Academy</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="contribute.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="contribute.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Hrmnx Academy home"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Hrmnx Academy</span><span class="brand-subtitle">The open knowledge library</span></a>
+    <div class="header-tools"><a href="../">Main page</a><a href="../encyclopedia/">Encyclopedia</a><a href="#editor">Create a page</a></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Contents</button>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar" id="primary-nav" aria-label="Academy navigation">
+      <div class="sidebar-block"><h2>Navigation</h2><a href="../">Main page</a><a href="../encyclopedia/">Encyclopedia</a><a href="../research/">Research library</a><a href="../archives/">Archives</a></div>
+      <div class="sidebar-block"><h2>Contribute</h2><a href="#editor">Create a page</a><a href="#my-contributions">My contributions</a><a href="../docs/CONTRIBUTING.md">Contribution guidelines</a></div>
+    </aside>
+    <main id="main" class="main-content">
+      <div class="page-tabs"><a href="../">Main page</a><span class="active-tab">Contribute</span><a href="../docs/CONTRIBUTING.md">Guidelines</a></div>
+      <section class="welcome"><h1>Contribute to Hrmnx Academy</h1><p class="welcome-lead">Help build a shared library of knowledge and research.</p><p>Use your existing Hrmnx account to create a page, save a private draft and submit it for editorial review. A page only becomes public after it has been approved.</p></section>
+      <section id="signed-out" class="auth-panel">
+        <h2>Sign in with your Hrmnx account</h2>
+        <p>Use the same account you use for Nemawashi and KiKi. You do not need to register for Academy separately.</p>
+        <button id="google-signin" class="classic-button" type="button">Continue with Google</button>
+        <div class="auth-divider"><span>or sign in with email</span></div>
+        <form id="email-signin" class="auth-form">
+          <label for="auth-email">Email address</label><input id="auth-email" type="email" autocomplete="email" required>
+          <label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" required>
+          <button class="classic-button" type="submit">Sign in</button>
+        </form>
+        <p id="auth-message" class="form-message" role="status"></p>
+        <p class="auth-footnote">Need an account? <a href="https://nemawashi.hrmnx.site/signup.html">Create a Hrmnx account in Nemawashi</a>.</p>
+      </section>
+      <section id="workspace" hidden>
+        <div id="account-strip" class="account-strip" hidden><div><strong id="account-name"></strong><span id="account-badge"></span><small id="account-email"></small></div><button id="signout" class="text-button" type="button">Sign out</button></div>
+        <section id="editor" class="content-section editor-section">
+          <div class="section-heading-row"><h2 id="editor-heading">Create a page</h2><button id="new-page" class="text-button" type="button">New draft</button></div>
+          <p>Choose the kind of resource you are creating. Your first save creates a private draft and assigns its permanent Academy reference number.</p>
+          <form id="page-form" class="page-form">
+            <div class="form-row"><label for="resource-type">Resource type<select id="resource-type"><option value="article">Encyclopedia article</option><option value="research">Research</option><option value="archive">Archive record</option><option value="dataset">Dataset</option><option value="person">Person</option><option value="organization">Organization</option><option value="collection">Collection</option><option value="media">Media</option><option value="document">Document</option></select></label><label for="language">Language<select id="language"><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="nl">Nederlands</option><option value="fr">Français</option><option value="de">Deutsch</option></select></label></div>
+            <label for="page-title">Page title</label><input id="page-title" type="text" minlength="3" maxlength="200" required placeholder="Enter a clear, descriptive title">
+            <label for="page-summary">Short summary</label><textarea id="page-summary" rows="2" maxlength="600" placeholder="A short description of this resource"></textarea>
+            <label for="page-body">Content</label><textarea id="page-body" rows="16" minlength="20" required placeholder="Write the page content in Markdown. Include sources and references where appropriate."></textarea>
+            <p class="editor-help">Markdown is supported. Include reliable sources and distinguish documented facts from interpretation.</p>
+            <div class="editor-actions"><button id="save-draft" class="classic-button" type="button">Save draft</button><button id="submit-draft" class="classic-button primary-button" type="button" hidden>Submit for review</button></div>
+            <p id="editor-message" class="form-message" role="status"></p>
+          </form>
+        </section>
+        <section id="my-contributions" class="content-section"><h2>My contributions</h2><p>Your drafts and submissions, with their current review status.</p><div id="contribution-list"><p class="empty-state">Loading your contributions…</p></div></section>
+      </section>
+      <footer class="site-footer"><span>Hrmnx Academy</span><span>Knowledge, research and reference.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
