@@ -13,7 +13,7 @@ Its central principle is:
 - Website: [academy.hrmnx.site](https://academy.hrmnx.site)
 - Repository: [yumeworldyamicode/Hrmnx-Academy](https://github.com/yumeworldyamicode/Hrmnx-Academy)
 - Identity provider: Nemawashi
-- Database: dedicated Supabase project (to be provisioned)
+- Database: shared KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`), isolated in the `academy` schema
 - API base: `https://academy.hrmnx.site/api/v1/`
 
 ## Core areas
@@ -41,6 +41,6 @@ Translations share one resource identity but have independent language-specific 
 
 ## Project status
 
-Architecture and database design are being prepared. The dedicated Supabase project has not yet been created. No database changes have been deployed.
+Architecture and database design are being prepared. Academy's private `academy` schema has been initialized in the existing KiKi/Hrmnx Supabase project. Application tables and API endpoints are not deployed yet.
 
 See [Architecture](docs/ARCHITECTURE.md) and [Database design](docs/DATABASE.md).
