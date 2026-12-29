@@ -1,166 +1,25 @@
 (() => {
-  const SUPABASE_URL = "https://bftgnubawqwvpbqkldpm.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_Uoky_Y8iSnzCu0wOa5_y-w_McGOJcJ4";
-  const API_URL = SUPABASE_URL + "/functions/v1/academy-api";
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const $ = (selector) => document.querySelector(selector);
-  const state = { session: null, currentVersionId: null, currentResourceId: null, employeeVerified: false };
-  const form = $("#page-form");
-  const message = $("#editor-message");
-  const authMessage = $("#auth-message");
-  const setMessage = (node, text, type = "") => {
-    node.textContent = text;
-    node.className = "form-message" + (type ? " " + type : "");
-  };
-  const verifiedMark = '<img class="verified-badge" src="../images/verified-check.svg" alt="Verified Hrmnx employee" title="Verified Hrmnx employee">';
-  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char]));
-  const statusLabel = (status) => ({ draft:"Draft", under_review:"Under review", published:"Published", rejected:"Changes requested", archived:"Archived" }[status] || status);
-  const api = async (action, payload = {}) => {
-    const { data: { session } } = await client.auth.getSession();
-    if (!session) throw new Error("Please sign in with your Hrmnx account first.");
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.access_token, "apikey": SUPABASE_KEY },
-      body: JSON.stringify({ action, ...payload })
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Academy could not complete that request.");
-    return result;
-  };
-  const showSignedOut = () => {
-    $("#signed-out").hidden = false;
-    $("#workspace").hidden = true;
-    $("#account-strip").hidden = true;
-  };
-  const showWorkspace = async (session) => {
-    state.session = session;
-    $("#signed-out").hidden = true;
-    $("#workspace").hidden = false;
-    $("#account-strip").hidden = false;
-    const user = session.user;
-    const fallbackName = user.user_metadata?.display_name || user.user_metadata?.full_name || user.email || "Hrmnx account";
-    $("#account-name").textContent = fallbackName;
-    $("#account-email").textContent = user.email || "";
-    $("#account-badge").innerHTML = "";
-    await loadContributions();
-  };
-  const loadContributions = async () => {
-    const data = await api("my_contributions");
-    state.employeeVerified = !!data.employeeVerified;
-    $("#account-badge").innerHTML = state.employeeVerified ? verifiedMark : "";
-    const list = $("#contribution-list");
-    const items = data.contributions || [];
-    if (!items.length) {
-      list.innerHTML = '<p class="empty-state">You have not created any pages yet. Your drafts and submissions will appear here.</p>';
-      return;
-    }
-    list.innerHTML = items.map((item) => {
-      const editable = item.status === "draft" || item.status === "rejected";
-      const title = editable
-        ? '<a href="#" class="contribution-title" data-edit="' + escapeHtml(item.versionId) + '">' + escapeHtml(item.title) + '</a>'
-        : '<span class="contribution-title">' + escapeHtml(item.title) + '</span>';
-      return '<article class="contribution-item"><div>' + title + '<p>' + escapeHtml(item.referenceCode) + ' · ' + escapeHtml(item.language.toUpperCase()) + '</p></div><span class="status status-' + escapeHtml(item.status) + '">' + escapeHtml(statusLabel(item.status)) + '</span>' + (editable ? '<button type="button" class="text-button" data-edit="' + escapeHtml(item.versionId) + '">Continue editing</button>' : "") + (item.reviewNote ? '<p class="review-note">' + escapeHtml(item.reviewNote) + '</p>' : "") + '</article>';
-    }).join("");
-    list.querySelectorAll("[data-edit]").forEach((button) => button.addEventListener("click", async (event) => {
-      event.preventDefault();
-      const item = items.find((entry) => entry.versionId === button.dataset.edit);
-      if (!item) return;
-      state.currentVersionId = item.versionId;
-      state.currentResourceId = item.resourceId;
-      $("#resource-type").value = item.resourceType;
-      $("#language").value = item.language;
-      $("#page-title").value = item.title;
-      $("#page-summary").value = item.summary || "";
-      $("#page-body").value = item.bodyMarkdown;
-      $("#editor-heading").textContent = "Continue editing";
-      $("#save-draft").textContent = "Save changes";
-      $("#submit-draft").hidden = false;
-      setMessage(message, "Draft loaded.");
-      form.scrollIntoView({ behavior: "smooth", block: "start" });
-    }));
-  };
-  const resetEditor = () => {
-    state.currentVersionId = null;
-    state.currentResourceId = null;
-    form.reset();
-    $("#editor-heading").textContent = "Create a page";
-    $("#save-draft").textContent = "Save draft";
-    $("#submit-draft").hidden = true;
-    setMessage(message, "");
-  };
-  $("#new-page").addEventListener("click", resetEditor);
-  $("#google-signin").addEventListener("click", async () => {
-    setMessage(authMessage, "Opening Hrmnx sign-in…");
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname }
-    });
-    if (error) setMessage(authMessage, error.message, "error");
-  });
-  $("#email-signin").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const button = $("#email-signin button[type=submit]");
-    button.disabled = true;
-    setMessage(authMessage, "Signing in…");
-    const { data, error } = await client.auth.signInWithPassword({
-      email: $("#auth-email").value.trim(),
-      password: $("#auth-password").value
-    });
-    button.disabled = false;
-    if (error) return setMessage(authMessage, error.message, "error");
-    if (data.session) {
-      setMessage(authMessage, "Signed in. Loading your workspace…", "success");
-      await showWorkspace(data.session);
-    }
-  });
-  $("#signout").addEventListener("click", async () => {
-    await client.auth.signOut();
-    state.session = null;
-    showSignedOut();
-  });
-  $("#save-draft").addEventListener("click", async () => {
-    const payload = {
-      title: $("#page-title").value.trim(),
-      summary: $("#page-summary").value.trim(),
-      bodyMarkdown: $("#page-body").value,
-    };
-    try {
-      if (state.currentVersionId) {
-        await api("save_draft", { versionId: state.currentVersionId, ...payload });
-        setMessage(message, "Draft saved.");
-      } else {
-        const created = await api("create_page", {
-          resourceType: $("#resource-type").value,
-          language: $("#language").value,
-          ...payload
-        });
-        state.currentVersionId = created.contribution.versionId;
-        state.currentResourceId = created.contribution.resourceId;
-        $("#editor-heading").textContent = "Continue editing";
-        $("#save-draft").textContent = "Save changes";
-        $("#submit-draft").hidden = false;
-        setMessage(message, "Draft created: " + created.contribution.referenceCode + ". It is private until submitted and approved.", "success");
-      }
-      await loadContributions();
-    } catch (error) { setMessage(message, error.message, "error"); }
-  });
-  $("#submit-draft").addEventListener("click", async () => {
-    if (!state.currentVersionId) return;
-    if (!window.confirm("Submit this page for editorial review? You will no longer be able to edit it while it is under review.")) return;
-    try {
-      await api("submit_draft", { versionId: state.currentVersionId });
-      setMessage(message, "Submitted for editorial review.", "success");
-      resetEditor();
-      await loadContributions();
-    } catch (error) { setMessage(message, error.message, "error"); }
-  });
-  client.auth.getSession().then(({ data, error }) => {
-    if (error || !data.session) showSignedOut();
-    else showWorkspace(data.session).catch((err) => setMessage(authMessage, err.message, "error"));
-  });
-  const toggle = $(".menu-toggle"), nav = $(".sidebar");
-  toggle?.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+const SUPABASE_URL="https://bftgnubawqwvpbqkldpm.supabase.co",SUPABASE_KEY="sb_publishable_Uoky_Y8iSnzCu0wOa5_y-w_McGOJcJ4",API_URL=SUPABASE_URL+"/functions/v1/academy-api";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=s=>document.querySelector(s),state={currentVersionId:null,employeeVerified:false,reviewItems:[]},form=$("#page-form"),message=$("#editor-message"),authMessage=$("#auth-message");
+const verifiedMark='<img class="verified-badge" src="../images/verified-check.svg" alt="Verified Hrmnx employee" title="Verified Hrmnx employee">';
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const statusLabel=s=>({draft:"Draft",under_review:"Under review",published:"Published",rejected:"Changes requested",archived:"Archived"}[s]||s);
+const setMessage=(n,t,type="")=>{n.textContent=t;n.className="form-message"+(type?" "+type:"");};
+const renderMarkdown=s=>{const out=window.marked?window.marked.parse(s||""):esc(s||"").replace(/\n/g,"<br>");return window.DOMPurify?window.DOMPurify.sanitize(out):out;};
+const api=async(action,payload={})=>{const {data:{session}}=await client.auth.getSession();if(!session)throw Error("Please sign in with your Hrmnx account first.");const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token,"apikey":SUPABASE_KEY},body:JSON.stringify({action,...payload})});const d=await r.json();if(!r.ok)throw Error(d.error||"Academy could not complete that request.");return d;};
+const showSignedOut=()=>{$("#signed-out").hidden=false;$("#workspace").hidden=true;$("#account-strip").hidden=true;};
+const showWorkspace=async session=>{const u=session.user;$("#signed-out").hidden=true;$("#workspace").hidden=false;$("#account-strip").hidden=false;$("#account-name").textContent=u.user_metadata?.display_name||u.user_metadata?.full_name||u.email||"Hrmnx account";$("#account-email").textContent=u.email||"";await loadContributions();await loadReviewQueue();};
+async function loadContributions(){const d=await api("my_contributions");state.employeeVerified=!!d.employeeVerified;$("#account-badge").innerHTML=state.employeeVerified?verifiedMark:"";const items=d.contributions||[],list=$("#contribution-list");if(!items.length){list.innerHTML='<p class="empty-state">You have not created any pages yet. Your drafts and submissions will appear here.</p>';return;}list.innerHTML=items.map(x=>{const editable=x.status==="draft"||x.status==="rejected",title=editable?'<a href="#" class="contribution-title" data-edit="'+esc(x.versionId)+'">'+esc(x.title)+'</a>':'<span class="contribution-title">'+esc(x.title)+'</span>';return '<article class="contribution-item"><div>'+title+'<p>'+esc(x.referenceCode)+' · '+esc(x.language.toUpperCase())+'</p></div><span class="status status-'+esc(x.status)+'">'+esc(statusLabel(x.status))+'</span>'+(editable?'<button type="button" class="text-button" data-edit="'+esc(x.versionId)+'">Continue editing</button>':"")+(x.reviewNote?'<p class="review-note">'+esc(x.reviewNote)+'</p>':"")+'</article>';}).join("");list.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();const x=items.find(i=>i.versionId===b.dataset.edit);if(!x)return;state.currentVersionId=x.versionId;$("#resource-type").value=x.resourceType;$("#language").value=x.language;$("#page-title").value=x.title;$("#page-summary").value=x.summary||"";$("#page-body").value=x.bodyMarkdown;$("#editor-heading").textContent="Continue editing";$("#save-draft").textContent="Save changes";$("#submit-draft").hidden=false;$("#submit-draft").textContent=state.employeeVerified?"Publish page":"Submit for review";$("#editor-preview").hidden=true;$("#preview-toggle").textContent="Preview article";setMessage(message,"Draft loaded.");form.scrollIntoView({behavior:"smooth",block:"start"});}));}
+async function loadReviewQueue(){try{const d=await api("review_queue");state.reviewItems=d.submissions||[];$("#editorial-panel").hidden=false;renderReviewQueue();}catch(e){$("#editorial-panel").hidden=true;if(!/editorial access/i.test(e.message))setMessage(authMessage,e.message,"error");}}
+function renderReviewQueue(){const root=$("#review-queue"),items=state.reviewItems;if(!items.length){root.innerHTML='<p class="empty-state">There are no submissions awaiting review.</p>';return;}root.innerHTML=items.map((x,i)=>'<article class="review-item"><div class="review-meta"><strong>'+esc(x.title)+'</strong><span>'+esc(x.referenceCode)+' · '+esc(x.language.toUpperCase())+'</span></div><p>Submitted by '+esc(x.authorName)+(x.authorVerified?" "+verifiedMark:"")+' · '+esc(x.submittedAt?new Date(x.submittedAt).toLocaleString():"")+'</p><p>'+esc(x.summary||"")+'</p><button class="text-button" type="button" data-review-preview="'+i+'">Preview submission</button><div class="review-preview rendered-markdown" id="review-preview-'+i+'" hidden>'+renderMarkdown(x.bodyMarkdown)+'</div><label class="review-note-label" for="review-note-'+i+'">Note for author (optional)</label><textarea id="review-note-'+i+'" rows="2" placeholder="Explain any requested changes"></textarea><div class="editor-actions"><button class="classic-button primary-button" type="button" data-decision="publish" data-index="'+i+'">Publish</button><button class="classic-button" type="button" data-decision="reject" data-index="'+i+'">Request changes</button></div></article>').join("");root.querySelectorAll("[data-review-preview]").forEach(b=>b.addEventListener("click",()=>{const p=$("#review-preview-"+b.dataset.reviewPreview);p.hidden=!p.hidden;b.textContent=p.hidden?"Preview submission":"Hide preview";}));root.querySelectorAll("[data-decision]").forEach(b=>b.addEventListener("click",async()=>{const x=items[Number(b.dataset.index)],decision=b.dataset.decision,note=$("#review-note-"+b.dataset.index).value.trim();if(decision==="publish"&&!confirm("Publish this article?"))return;b.disabled=true;try{await api("review_submission",{versionId:x.versionId,decision,note});state.reviewItems=state.reviewItems.filter(v=>v.versionId!==x.versionId);renderReviewQueue();}catch(e){b.disabled=false;alert(e.message);}}));}
+function resetEditor(){state.currentVersionId=null;form.reset();$("#editor-heading").textContent="Create a page";$("#save-draft").textContent="Save draft";$("#submit-draft").hidden=true;$("#editor-preview").hidden=true;$("#preview-toggle").textContent="Preview article";setMessage(message,"");}
+$("#new-page").addEventListener("click",resetEditor);
+$("#preview-toggle").addEventListener("click",()=>{const p=$("#editor-preview"),open=p.hidden;if(open){$("#editor-preview-content").innerHTML=renderMarkdown($("#page-body").value);$("#preview-toggle").textContent="Hide preview";}else $("#preview-toggle").textContent="Preview article";p.hidden=!open;$("#preview-toggle").setAttribute("aria-expanded",String(open));});
+$("#google-signin").addEventListener("click",async()=>{setMessage(authMessage,"Opening Hrmnx sign-in…");const {error}=await client.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)setMessage(authMessage,error.message,"error");});
+$("#email-signin").addEventListener("submit",async e=>{e.preventDefault();const b=$("#email-signin button[type=submit]");b.disabled=true;setMessage(authMessage,"Signing in…");const {data,error}=await client.auth.signInWithPassword({email:$("#auth-email").value.trim(),password:$("#auth-password").value});b.disabled=false;if(error)return setMessage(authMessage,error.message,"error");if(data.session)try{await showWorkspace(data.session);}catch(err){setMessage(authMessage,err.message,"error");}});
+$("#signout").addEventListener("click",async()=>{await client.auth.signOut();showSignedOut();});
+$("#save-draft").addEventListener("click",async()=>{const p={title:$("#page-title").value.trim(),summary:$("#page-summary").value.trim(),bodyMarkdown:$("#page-body").value};try{if(state.currentVersionId){await api("save_draft",{versionId:state.currentVersionId,...p});setMessage(message,"Draft saved.","success");}else{const d=await api("create_page",{resourceType:$("#resource-type").value,language:$("#language").value,...p});state.currentVersionId=d.contribution.versionId;$("#editor-heading").textContent="Continue editing";$("#save-draft").textContent="Save changes";$("#submit-draft").hidden=false;$("#submit-draft").textContent=state.employeeVerified?"Publish page":"Submit for review";setMessage(message,"Draft created: "+d.contribution.referenceCode+". It is private until published.","success");}await loadContributions();}catch(e){setMessage(message,e.message,"error");}});
+$("#submit-draft").addEventListener("click",async()=>{if(!state.currentVersionId)return;const employee=state.employeeVerified;if(!confirm(employee?"Publish this page now? Verified employees publish without editorial review.":"Submit this page for editorial review? You will not be able to edit it while it is under review."))return;try{const d=await api("submit_draft",{versionId:state.currentVersionId});setMessage(message,d.contribution?.status==="published"?"Published successfully. Your article is now public.":"Submitted for editorial review.","success");resetEditor();await loadContributions();}catch(e){setMessage(message,e.message,"error");}});
+client.auth.getSession().then(({data,error})=>{if(error||!data.session)showSignedOut();else showWorkspace(data.session).catch(e=>setMessage(authMessage,e.message,"error"));});
+const toggle=$(".menu-toggle"),nav=$(".sidebar");toggle?.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
 })();

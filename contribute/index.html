@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="contribute.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   <script src="contribute.js" defer></script>
 </head>
 <body>
@@ -51,13 +53,15 @@
             <label for="page-summary">Short summary</label><textarea id="page-summary" rows="2" maxlength="600" placeholder="A short description of this resource"></textarea>
             <label for="page-body">Content</label><textarea id="page-body" rows="16" minlength="20" required placeholder="Write the page content in Markdown. Include sources and references where appropriate."></textarea>
             <p class="editor-help">Markdown is supported. Include reliable sources and distinguish documented facts from interpretation.</p>
-            <div class="editor-actions"><button id="save-draft" class="classic-button" type="button">Save draft</button><button id="submit-draft" class="classic-button primary-button" type="button" hidden>Submit for review</button></div>
+            <div class="editor-actions"><button id="preview-toggle" class="classic-button" type="button" aria-expanded="false">Preview article</button><button id="save-draft" class="classic-button" type="button">Save draft</button><button id="submit-draft" class="classic-button primary-button" type="button" hidden>Submit for review</button></div>
+<section id="editor-preview" class="article-preview" hidden aria-live="polite"><div class="preview-heading">Article preview</div><article id="editor-preview-content" class="rendered-markdown"></article></section>
             <p id="editor-message" class="form-message" role="status"></p>
           </form>
         </section>
         <section id="my-contributions" class="content-section"><h2>My contributions</h2><p>Your drafts and submissions, with their current review status.</p><div id="contribution-list"><p class="empty-state">Loading your contributions…</p></div></section>
-      </section>
-      <footer class="site-footer"><span>Hrmnx Academy</span><span>Knowledge, research and reference.</span></footer>
+<section id="editorial-panel" class="content-section" hidden><h2>Editorial review</h2><p>Review community submissions before they become public.</p><div id="review-queue"><p class="empty-state">Loading submissions…</p></div></section>
+</section>
+<footer class="site-footer"><span>Hrmnx Academy</span><span>Knowledge, research and reference.</span></footer>
     </main>
   </div>
 </body>
