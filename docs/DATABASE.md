@@ -4,7 +4,7 @@ This document defines the intended relational model. It is a design specificatio
 
 ## 1. Schema boundary
 
-Use a dedicated Supabase project for Academy. Keep application tables in a clearly documented schema; the initial implementation should use a private `academy` schema for internal tables and expose carefully designed public API views/functions only. Do not expose the full internal schema through the Data API.
+Use the existing shared KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`). Keep Academy application tables in the private `academy` schema and expose only a carefully designed API surface through reviewed Edge Functions or a separate, explicitly exposed API schema. Do not expose the internal `academy` schema through the Data API. Preserve all existing Auth configuration and other services' tables.
 
 All tables containing user or editorial data require row-level security or access through narrowly scoped server-side functions. Public views must use security-invoker semantics where supported, or be placed behind an API layer that enforces publication visibility.
 
@@ -130,7 +130,7 @@ Search indexing must only include content permitted for public discovery. Privat
 ## 7. Migration and verification plan
 
 Before deployment:
-1. Create the dedicated Supabase project.
+1. Confirm access to the existing KiKi/Hrmnx Supabase project (`bftgnubawqwvpbqkldpm`).
 2. Initialize the Supabase CLI project and create migrations with `supabase migration new`.
 3. Implement schema, indexes, functions, grants and RLS in staged migrations.
 4. Test clean database setup and upgrade behavior locally.
