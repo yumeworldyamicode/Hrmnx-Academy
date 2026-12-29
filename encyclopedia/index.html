@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Encyclopedia in Hrmnx Academy.">
+  <title>Encyclopedia | Hrmnx Academy</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="Hrmnx Academy home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Hrmnx Academy</span>
+      <span class="brand-subtitle">The open knowledge library</span>
+    </a>
+    <div class="header-tools">
+      <form class="search-form" role="search" action="../">
+        <label class="sr-only" for="search-input">Search Academy</label>
+        <input id="search-input" type="search" name="q" placeholder="Search Hrmnx Academy">
+        <button type="submit">Search</button>
+      </form>
+      <a href="../#contribute">Contribute</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Contents</button>
+  </header>
+  <div class="page-layout">
+    <aside class="sidebar" id="primary-nav" aria-label="Academy navigation">
+      <div class="sidebar-block"><h2>Navigation</h2>
+        <a href="../">Main page</a>
+        <a href="./"> Encyclopedia</a>
+        <a href="../encyclopedia/">Encyclopedia</a>
+        <a href="../research/">Research library</a>
+        <a href="../archives/">Archives</a>
+      </div>
+      <div class="sidebar-block"><h2>Reference</h2>
+        <a href="../references/">References and sources</a>
+        <a href="../people/">People and organizations</a>
+        <a href="../collections/">Collections</a>
+        <a href="../#about">About Academy</a>
+      </div>
+    </aside>
+    <main id="main" class="main-content">
+      <div class="page-tabs"><a href="../">Main page</a><span class="active-tab">Encyclopedia</span><a href="../#contribute">Contribute</a></div>
+      <section class="welcome">
+        <h1>Encyclopedia</h1>
+        <p class="welcome-lead">Articles and explanations</p>
+        <p>The encyclopedia is the general reference section of Hrmnx Academy. It brings together clear, referenced explanations of subjects, ideas, events and concepts. Articles are written to be useful as starting points for further reading, with links to related resources and cited sources.</p>
+        <p>Articles are organised by subject and connected through references. Each article has a permanent Academy identifier, a revision history and a publication status. Community members may suggest corrections and submit new articles for editorial review.</p>
+      </section>
+      <section class="content-section">
+        <h2>Start with a subject</h2>
+        <p>Browse articles by topic, or use Academy search to find a title, person, organisation or reference.</p>
+        <p>There are no published resources in this section yet. New submissions will appear here after editorial review.</p>
+      </section>
+      <section class="content-section">
+        <h2>Related sections</h2>
+        <ul>
+          <li><a href="../encyclopedia/">Encyclopedia</a></li>
+          <li><a href="../research/">Research</a></li>
+          <li><a href="../archives/">Archives</a></li>
+          <li><a href="../references/">References</a></li>
+          <li><a href="../people/">People and organizations</a></li>
+          <li><a href="../collections/">Collections</a></li>
+        </ul>
+      </section>
+      <footer class="site-footer"><span>Hrmnx Academy</span><span>Knowledge, research and reference.</span></footer>
+    </main>
+  </div>
+  <script>
+    const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.sidebar');
+    toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
+  </script>
+</body>
+</html>
