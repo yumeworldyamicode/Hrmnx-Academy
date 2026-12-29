@@ -27,7 +27,7 @@
   const normalize = (value) => value
     .toLocaleLowerCase()
     .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .trim();
 
   const runSearch = (query) => {
