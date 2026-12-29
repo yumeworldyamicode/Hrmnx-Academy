@@ -62,15 +62,13 @@
       event.preventDefault();
       const item = items.find((entry) => entry.versionId === button.dataset.edit);
       if (!item) return;
-      const detail = await api("get_draft", { versionId: item.versionId });
-      const draft = detail.contribution;
-      state.currentVersionId = draft.versionId;
-      state.currentResourceId = draft.resourceId;
-      $("#resource-type").value = draft.resourceType;
-      $("#language").value = draft.language;
-      $("#page-title").value = draft.title;
-      $("#page-summary").value = draft.summary || "";
-      $("#page-body").value = draft.bodyMarkdown;
+      state.currentVersionId = item.versionId;
+      state.currentResourceId = item.resourceId;
+      $("#resource-type").value = item.resourceType;
+      $("#language").value = item.language;
+      $("#page-title").value = item.title;
+      $("#page-summary").value = item.summary || "";
+      $("#page-body").value = item.bodyMarkdown;
       $("#editor-heading").textContent = "Continue editing";
       $("#save-draft").textContent = "Save changes";
       $("#submit-draft").hidden = false;
@@ -152,10 +150,6 @@
       resetEditor();
       await loadContributions();
     } catch (error) { setMessage(message, error.message, "error"); }
-  });
-  client.auth.onAuthStateChange((_event, session) => {
-    if (!session) showSignedOut();
-    else if (!state.session || state.session.user.id !== session.user.id) showWorkspace(session).catch((error) => setMessage(authMessage, error.message, "error"));
   });
   client.auth.getSession().then(({ data, error }) => {
     if (error || !data.session) showSignedOut();
