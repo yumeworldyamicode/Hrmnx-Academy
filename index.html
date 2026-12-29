@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="Hrmnx Academy — knowledge, research and reference infrastructure for Hrmnx.">
+  <title>Hrmnx Academy — Knowledge, connected.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Hrmnx Academy home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Hrmnx <b>Academy</b></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#discover">Discover</a>
+      <a href="#areas">Knowledge areas</a>
+      <a href="#about">About Academy</a>
+    </nav>
+    <a class="header-link" href="#contribute">Contribute <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE HRMNX KNOWLEDGE INSTITUTION</p>
+        <h1>Knowledge,<br><em>connected.</em></h1>
+        <p class="hero-copy">An open home for research, knowledge and records. Explore ideas, follow their sources, and discover how information connects.</p>
+        <form class="search-form" id="resource-search" role="search">
+          <label class="sr-only" for="search-input">Search Academy resources</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search articles, research, archives and more…" autocomplete="off">
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="search-hint">Explore the Academy reference collection</p>
+      </div>
+      <div class="hero-aside" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="orbit-core"><span>H</span></div>
+        <span class="orbit-label label-top">KNOWLEDGE</span>
+        <span class="orbit-label label-right">RESEARCH</span>
+        <span class="orbit-label label-bottom">REFERENCE</span>
+        <span class="orbit-label label-left">ARCHIVE</span>
+      </div>
+      <div class="hero-bottom"><span>AN OPEN KNOWLEDGE INFRASTRUCTURE</span><span>EST. HRMNX ACADEMY</span></div>
+    </section>
+
+    <section class="section discover-section" id="discover">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / DISCOVER</p><h2>Explore the collection</h2></div>
+        <p class="section-intro">One place to find reliable information, original research, historical material and the sources behind them.</p>
+      </div>
+      <div class="area-grid" id="areas">
+        <a class="area-card area-featured" href="#encyclopedia" data-search="encyclopedia articles knowledge definitions topics">
+          <span class="area-number">01</span><span class="area-symbol" aria-hidden="true">¶</span>
+          <h3>Encyclopedia</h3><p>Reviewed articles and interconnected explanations across a growing range of subjects.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+        <a class="area-card" href="#research" data-search="research papers publications scholarly working papers">
+          <span class="area-number">02</span><span class="area-symbol" aria-hidden="true">⌁</span>
+          <h3>Research</h3><p>Research papers, publications and scholarly contributions.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+        <a class="area-card" href="#archives" data-search="archives documents historical records media">
+          <span class="area-number">03</span><span class="area-symbol" aria-hidden="true">▤</span>
+          <h3>Archives</h3><p>Documents, historical material and preserved records.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+        <a class="area-card" href="#references" data-search="references bibliography citations sources doi isbn">
+          <span class="area-number">04</span><span class="area-symbol" aria-hidden="true">⁂</span>
+          <h3>References</h3><p>Bibliographic sources and citations that make knowledge traceable.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+        <a class="area-card" href="#people" data-search="people organizations researchers authors institutions">
+          <span class="area-number">05</span><span class="area-symbol" aria-hidden="true">◎</span>
+          <h3>People &amp; Organizations</h3><p>Profiles of contributors, researchers and institutions.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+        <a class="area-card" href="#collections" data-search="collections curated resources topics">
+          <span class="area-number">06</span><span class="area-symbol" aria-hidden="true">▧</span>
+          <h3>Collections</h3><p>Curated groups of resources brought together around a subject.</p><span class="card-arrow">Explore area ↗</span>
+        </a>
+      </div>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+    </section>
+
+    <section class="principle-section" id="about">
+      <div class="principle-number">A / 01</div>
+      <div class="principle-content">
+        <p class="eyebrow">THE ACADEMY PRINCIPLE</p>
+        <h2>Every resource<br>belongs to a <em>larger picture.</em></h2>
+        <p>Articles can cite research. Research can draw on archives. People and organizations can be connected to the work they create. Academy brings these relationships into one shared reference system.</p>
+        <div class="principle-rule"></div>
+        <p class="principle-quote">Everything in Academy is a resource.<br>Every resource can be referenced by every other resource.</p>
+      </div>
+      <div class="principle-graphic" aria-hidden="true">
+        <div class="graph-node node-a">ARTICLE</div><div class="graph-node node-b">SOURCE</div>
+        <div class="graph-node node-c">RESEARCH</div><div class="graph-node node-d">ARCHIVE</div>
+        <svg viewBox="0 0 360 300" role="presentation"><path d="M180 150 L75 62 M180 150 L285 62 M180 150 L75 238 M180 150 L285 238" /><circle cx="180" cy="150" r="44"/><circle cx="180" cy="150" r="5"/></svg>
+      </div>
+    </section>
+
+    <section class="contribute-section" id="contribute">
+      <div><p class="eyebrow">OPEN CONTRIBUTION · EDITORIAL REVIEW</p><h2>Knowledge grows<br>through contribution.</h2></div>
+      <div class="contribute-copy"><p>Academy welcomes community contributions. Submissions are reviewed before they become part of the official published collection, helping keep the record transparent, traceable and useful.</p><a href="mailto:academy@hrmnx.site" class="text-link">Questions about contributing <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span class="brand-name">Hrmnx <b>Academy</b></span></a>
+    <p>Knowledge, research and reference infrastructure.</p>
+    <span class="footer-meta">A HRMNX INSTITUTION · <span id="year"></span></span>
+  </footer>
+</body>
+</html>
