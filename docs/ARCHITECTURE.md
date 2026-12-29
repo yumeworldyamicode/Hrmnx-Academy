@@ -31,7 +31,7 @@ Preferred integration is OIDC with discovery metadata and asymmetrically signed 
 
 ### Academy database
 
-A dedicated Supabase project stores resources, versions, authors, citations, relationships, submissions, reviews, permissions and audit events.
+The existing shared KiKi/Hrmnx Supabase project stores resources, versions, authors, citations, relationships, submissions, reviews, permissions and audit events. Academy's objects are isolated in the private `academy` schema; existing service tables and Auth remain shared and untouched.
 
 ### Storage
 
@@ -146,7 +146,7 @@ No client application may contain a Supabase service-role or secret key.
 
 Keep local development, preview and production configuration separate. Secrets belong in environment configuration, never in Git.
 
-The dedicated Supabase project must be created and its project reference recorded in deployment configuration before migrations are linked or deployed.
+The shared KiKi/Hrmnx project is `bftgnubawqwvpbqkldpm` (region `ap-northeast-1`). Keep Academy migrations separately named and scoped to the `academy` schema.
 
 ## 10. Decisions still requiring implementation validation
 
